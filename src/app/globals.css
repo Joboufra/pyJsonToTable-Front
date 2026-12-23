@@ -2,43 +2,82 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --bg: #060b15;
-  --panel: rgba(18, 27, 43, 0.65);
-  --border: rgba(255, 255, 255, 0.07);
-  --primary: #6fffe9;
-  --primary-strong: #3dd1c5;
-  --text: #e6edf7;
-  color: var(--text);
+@layer base {
+  body {
+    @apply bg-desk font-sans text-desk-text antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    @apply bg-ribbon text-white;
+  }
 }
 
-* {
-  box-sizing: border-box;
+@layer components {
+  .btn {
+    @apply inline-flex min-h-10 items-center justify-center whitespace-nowrap rounded px-3 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-desk {
+    @apply text-desk-text underline decoration-desk-line underline-offset-4 hover:decoration-current;
+  }
+
+  .btn-paper {
+    @apply border border-ink-soft text-ink hover:bg-paper-band;
+  }
+
+  .field {
+    @apply min-h-10 rounded border border-ink-soft bg-paper px-3 text-base text-ink placeholder:text-ink-soft sm:text-sm;
+  }
+
+  /* Papel continuo: márgenes con los agujeros de arrastre. */
+  .sheet {
+    --hole: radial-gradient(circle, theme('colors.desk.DEFAULT') 0 4.5px, transparent 5px);
+    @apply bg-paper text-ink;
+  }
+
+  @media (min-width: 1024px) {
+    .sheet {
+      padding-inline: 30px;
+      background-image: var(--hole), var(--hole);
+      background-size: 30px 28px;
+      background-repeat: repeat-y;
+      background-position: left top, right top;
+    }
+
+    .sheet-body {
+      border-inline: 1px dashed theme('colors.paper.rule');
+    }
+  }
+
+  .blank-bands {
+    background-image: repeating-linear-gradient(
+      theme('colors.paper.band') 0 40px,
+      theme('colors.paper.DEFAULT') 40px 80px
+    );
+  }
 }
 
-body {
-  min-height: 100vh;
-  background: radial-gradient(circle at 10% 20%, rgba(111, 255, 233, 0.08), transparent 25%),
-    radial-gradient(circle at 90% 10%, rgba(96, 165, 250, 0.07), transparent 22%),
-    radial-gradient(circle at 75% 80%, rgba(94, 234, 212, 0.05), transparent 25%),
-    var(--bg);
-  color: var(--text);
-  position: relative;
-  overflow-x: hidden;
+/* La hoja sale de la impresora al crear una tabla. */
+@keyframes feed {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
 
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 32px 32px;
-  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.5), transparent 75%);
-  pointer-events: none;
-  z-index: -1;
+.feed {
+  animation: feed 450ms steps(12, end);
 }
 
-::selection {
-  background: rgba(111, 255, 233, 0.25);
+@media (prefers-reduced-motion: reduce) {
+  .feed {
+    animation: none;
+  }
 }
