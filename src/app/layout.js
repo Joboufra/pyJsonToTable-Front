@@ -1,17 +1,23 @@
-import { Space_Grotesk } from 'next/font/google'
+import { Archivo, Red_Hat_Mono } from 'next/font/google'
 import './globals.css'
 
-const spaceGrotesk = Space_Grotesk({ subsets: ['latin'] })
+const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-ui' })
+const redHatMono = Red_Hat_Mono({ subsets: ['latin'], variable: '--font-code' })
 
 export const metadata = {
-  title: 'JsonToTable | Jose Boullosa',
-  description: 'Convierte tu JSON a formato tabla',
+  metadataBase: new URL('https://jsontotable.joboufra.es'),
+  title: 'JSON to Table | Jose Boullosa',
+  description: 'Convierte un JSON en una tabla que puedes ordenar, filtrar y exportar a CSV o Excel.',
+  alternates: { canonical: '/' },
+  openGraph: { title: 'JSON to Table', url: '/', locale: 'es_ES', type: 'website' },
 }
+
+export const viewport = { themeColor: '#12305c' }
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="es">
-      <body className={spaceGrotesk.className}>{children}</body>
+    <html lang="es" className={`${archivo.variable} ${redHatMono.variable}`}>
+      <body>{children}</body>
     </html>
   )
 }
